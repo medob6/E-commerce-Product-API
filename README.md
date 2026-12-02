@@ -10,10 +10,11 @@ This repository contains a Django REST Framework API for managing **products**, 
 
 - `README.md` (this file)
 - `Ecommerce_api/`
-  - `manage.py`
-  - `Ecommerce_api/` (Django project settings/urls)
-  - `product/` (main app: models, serializers, views, urls)
-  - `db.sqlite3` (local dev database — you may want to remove this from Git)
+- `manage.py`
+- `Ecommerce_api/` (Django project settings/urls)
+- `product/` (main app: models, serializers, views, urls)
+- `db.sqlite3` (local dev database — SQLite is used for local development and should not be treated as production storage)
+- `Ecommerce_api/requirements.txt` (project dependencies)
 
 ## Features
 
@@ -30,6 +31,7 @@ This repository contains a Django REST Framework API for managing **products**, 
 - Django
 - Django REST Framework
 - `djangorestframework-simplejwt` (JWT auth)
+- `django-filter`
 
 ## Setup (local)
 
@@ -52,75 +54,14 @@ source .venv/bin/activate
 
 ### 3) Install dependencies
 
-This project should have its dependencies listed in `Ecommerce_api/requirements.txt`.
-
 ```bash
 pip install -r Ecommerce_api/requirements.txt
 ```
 
-> Note: `Ecommerce_api/requirements.txt` is currently empty in the repository.
-> You should add your dependencies there (at minimum: `Django`, `djangorestframework`, `djangorestframework-simplejwt`).
-
-### 4) Run migrations
+### 4) Run migrations and start the server
 
 ```bash
 cd Ecommerce_api
 python manage.py migrate
-```
-
-### 5) Start the development server
-
-```bash
 python manage.py runserver
 ```
-
-The API will be available at:
-
-- `http://127.0.0.1:8000/api/`
-
-## Authentication (JWT)
-
-JWT endpoints (from `product/urls.py`):
-
-- `POST /api/token/` – obtain access + refresh tokens
-- `POST /api/token/refresh/` – refresh an access token
-
-Example:
-
-```bash
-curl -X POST http://127.0.0.1:8000/api/token/ \
-  -H "Content-Type: application/json" \
-  -d '{"username":"YOUR_USERNAME","password":"YOUR_PASSWORD"}'
-```
-
-Use the access token:
-
-```http
-Authorization: Bearer <access_token>
-```
-
-## API endpoints
-
-All endpoints are under the `/api/` prefix (see `Ecommerce_api/Ecommerce_api/urls.py`).
-
-The router registers these resources (see `Ecommerce_api/product/urls.py`):
-
-- `/api/products/`
-- `/api/users/`
-- `/api/orders/`
-- `/api/reviews/`
-- `/api/categorys/` (typo in route name in code: `categorys`)
-
-## Notes / improvements
-
-- Consider renaming the `categorys` route to `categories` in `Ecommerce_api/product/urls.py`.
-- Remove `Ecommerce_api/db.sqlite3` from the repository and add it to `.gitignore`.
-- Fill `Ecommerce_api/requirements.txt` with the required packages.
-
-## Contributing
-
-Contributions are welcome — open an issue or submit a pull request.
-
-## License
-
-No license is currently specified. Add a `LICENSE` file if you want to open-source this project under a specific license.
